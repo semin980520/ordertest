@@ -4,6 +4,7 @@ import com.example.order.ordersystem.member.domain.Member;
 import com.example.order.ordersystem.member.repositroy.MemberRepository;
 import com.example.order.ordersystem.product.domain.Product;
 import com.example.order.ordersystem.product.dtos.ProductCreateDto;
+import com.example.order.ordersystem.product.dtos.ProductDetailDto;
 import com.example.order.ordersystem.product.dtos.ProductListDto;
 import com.example.order.ordersystem.product.dtos.ProductSearchDto;
 import com.example.order.ordersystem.product.repositroy.ProductRepository;
@@ -91,6 +92,13 @@ public class ProductService {
                 Page<Product> products = productRepository.findAll(specification, pageable);
                 Page<ProductListDto> dto = products.map(p->ProductListDto.fromEntity(p));
                 return dto;
+    }
+
+    public ProductDetailDto findById(Long id){
+        Product product = productRepository.findById(id).orElseThrow(()-> new EntityNotFoundException("상품이 없습니다"));
+        ProductDetailDto dto = ProductDetailDto.fromEntity(product);
+
+        return dto;
     }
 }
 

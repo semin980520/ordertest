@@ -71,8 +71,8 @@ public class OrderService {
         return dto;
     }
     public List<OrderListDto> myorders() {
-        String email = SecurityContextHolder.getContext().getAuthentication().getName();
-        List<Ordering> orderingList = orderRepository.findByEmail(email);
+        String email = SecurityContextHolder.getContext().getAuthentication().getPrincipal().toString(); // 토큰에서 페이로드 값 가져와
+        List<Ordering> orderingList = orderRepository.findByMemberEmail(email); // 내것만 조회
         List<OrderListDto> dto = new ArrayList<>();
 
         for (Ordering o : orderingList) {

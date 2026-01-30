@@ -9,5 +9,5 @@ import java.util.List;
 
 @Repository
 public interface OrderRepository extends JpaRepository<Ordering, Long> {
-    List<Ordering> findByEmail(String email);
+    List<Ordering> findByMemberEmail(String email);
 }

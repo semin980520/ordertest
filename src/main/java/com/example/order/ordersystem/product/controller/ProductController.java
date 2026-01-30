@@ -1,6 +1,7 @@
 package com.example.order.ordersystem.product.controller;
 
 import com.example.order.ordersystem.product.dtos.ProductCreateDto;
+import com.example.order.ordersystem.product.dtos.ProductDetailDto;
 import com.example.order.ordersystem.product.dtos.ProductListDto;
 import com.example.order.ordersystem.product.dtos.ProductSearchDto;
 import com.example.order.ordersystem.product.service.ProductService;
@@ -27,6 +28,12 @@ public class ProductController {
     @GetMapping("/product/list")
     public Page<ProductListDto> findByAll(@PageableDefault(size = 10, sort = "id", direction = Sort.Direction.ASC) Pageable pageable, @ModelAttribute ProductSearchDto searchDto){
         Page<ProductListDto> dto = productService.findByAll(pageable, searchDto);
+
+        return dto;
+    }
+    @GetMapping("/product/{id}")
+    public ProductDetailDto findById(@PathVariable Long id){
+        ProductDetailDto dto = productService.findById(id);
 
         return dto;
     }
